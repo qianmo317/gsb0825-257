@@ -22,10 +22,10 @@ export class Buff extends Entity {
     takeDamage(amount) {
         this.hp -= amount;
         if (this.hp > 0) {
-            return true; // Still alive
+            return false; // Still alive
         }
         this.markedForDeletion = true;
-        return false; // Absorbed
+        return true; // Destroyed
     }
 
     draw(ctx) {
