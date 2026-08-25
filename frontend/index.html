@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>箭箭剑 Web版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-layer">
+            <div id="score-board">
+                <span>关卡: <span id="level-display">1</span></span>
+                <span>分数: <span id="score-display">0</span></span>
+                <button id="pause-btn" style="pointer-events: auto; font-size: 20px; background: none; border: 1px solid white; color: white; border-radius: 5px; cursor: pointer;">⏸</button>
+            </div>
+            <div id="start-screen" class="screen">
+                <h1>箭箭剑 Web版</h1>
+                <p>左右移动控制角色</p>
+                <p>射击怪物和道具</p>
+                <button id="start-btn">开始游戏</button>
+            </div>
+            <div id="game-over-screen" class="screen hidden">
+                <h1>游戏结束</h1>
+                <p>最终分数: <span id="final-score">0</span></p>
+                <button id="restart-btn">重新开始</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
