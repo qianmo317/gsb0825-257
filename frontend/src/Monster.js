@@ -21,11 +21,11 @@ export class Monster extends Entity {
 
     takeDamage(amount) {
         this.hp -= amount;
-        if (this.hp <= 0) {
-            this.markedForDeletion = true;
-            return true; // Died
+        if (this.hp > 0) {
+            return true; // Still alive
         }
-        return false; // Still alive
+        this.markedForDeletion = true;
+        return false; // Died
     }
 
     draw(ctx) {
