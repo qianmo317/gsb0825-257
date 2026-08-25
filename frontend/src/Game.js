@@ -130,7 +130,8 @@ export class Game {
 
                     bullet.hitIds.push(enemy.id);
 
-                    if (enemy.takeDamage(bullet.damage)) {
+                    if (!enemy.takeDamage(bullet.damage)) {
+                        // takeDamage 返回 false 表示怪物被击杀，此时才加分
                         this.score += 10;
                         this.checkLevelUp();
                     }
@@ -152,7 +153,8 @@ export class Game {
 
                     bullet.hitIds.push(buff.id);
 
-                    if (buff.takeDamage(bullet.damage)) {
+                    if (!buff.takeDamage(bullet.damage)) {
+                        // takeDamage 返回 false 表示道具被击碎，此时才生效
                         this.player.applyBuff(buff.type, buff.value);
                     }
 
